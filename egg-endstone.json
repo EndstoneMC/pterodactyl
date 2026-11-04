@@ -18,7 +18,7 @@
     "file_denylist": [],
     "startup": "python -m pip install -q -U pip && PKG=\"endstone${ENDSTONE_VERSION:+==$ENDSTONE_VERSION}\" && pip install -q -U --no-warn-script-location \"${SERVER_WHLFILE:-$PKG}\" && python -m endstone -s . -y",
     "config": {
-        "files": "{ \"server.properties\": { \"parser\": \"properties\", \"find\": { \"server-port\": \"{{server.build.default.port}}\" } } }",
+        "files": "{ \"server.properties\": { \"parser\": \"properties\", \"find\": { \"server-port\": \"{{server.build.default.port}}\", \"server-udp-ports\": \"{{server.build.default.port}}\" } } }",
         "startup": "{ \"done\": \"Server started.\" }",
         "logs": "{}",
         "stop": "stop"

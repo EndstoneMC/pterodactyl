@@ -1,0 +1,38 @@
+name: Update server.properties
+
+on:
+  schedule:
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Refresh server.properties
+        id: update
+        run: |
+          version=$(python update.py)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Validate egg JSON
+        run: python validate.py egg-endstone.json
+
+      - name: Commit changes
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          if git diff --quiet; then
+            echo "server.properties already matches BDS $VERSION."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update server.properties to BDS $VERSION"
+          git push

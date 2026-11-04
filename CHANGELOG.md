@@ -7,6 +7,17 @@ releases are dated with [Calendar Versioning](https://calver.org/) (`YYYY.MM.DD`
 
 ## [Unreleased]
 
+### Added
+
+- `server.properties` is refreshed daily from the latest Bedrock Dedicated Server release.
+
+### Changed
+
+- The panel now sets `server-udp-ports` to the server's port as well as `server-port`, so
+  NetherNet players connect on the allocated port. Re-import the egg to pick this up.
+- Refreshed `server.properties` to Bedrock Dedicated Server 1.26.61. New servers use the
+  NetherNet transport by default.
+
 ## [2026.07.10] - 2026-07-10
 
 ### Added

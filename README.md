@@ -49,12 +49,15 @@ Choose a different image only if a plugin requires a specific Python version.
 
 ### Server Properties
 
-A default `server.properties` is created on first install. You can edit it through the
-panel's file manager or via SFTP. Common settings:
+A default `server.properties` is created on first install. It follows the latest Bedrock
+Dedicated Server release and is refreshed daily. You can edit it through the panel's file
+manager or via SFTP. Common settings:
 
 | Property | Default | Description |
 |----------|---------|-------------|
 | `server-port` | `19132` | IPv4 port (managed by the panel) |
+| `server-udp-ports` | `19132` | UDP port players connect on with NetherNet (managed by the panel) |
+| `transport` | `nethernet` | Network transport: `nethernet` or `raknet` |
 | `server-name` | `Endstone Server` | Server name shown in the server list |
 | `gamemode` | `survival` | Default game mode: survival, creative, adventure |
 | `max-players` | `10` | Maximum player count |
